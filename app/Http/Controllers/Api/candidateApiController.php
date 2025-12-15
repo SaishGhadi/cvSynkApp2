@@ -62,7 +62,7 @@ class candidateApiController extends Controller
         $applications = Applications::with(['job.company'])
             ->where('candidate_uuid', auth()->user()->uuid)
             ->latest()
-            ->get();
+            ->paginate(10); // <--- Change get() to paginate(number_per_page)
 
         return response()->json([
             'success' => true,

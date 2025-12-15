@@ -44,7 +44,7 @@ class JobApiController extends Controller
      */
     public function index()
     {
-        $jobs = Jobs::where('company_uuid', auth()->user()->uuid)->get();
+        $jobs = Jobs::where('company_uuid', auth()->user()->uuid)->paginate(10);;
 
         return response()->json([
             'jobs' => $jobs

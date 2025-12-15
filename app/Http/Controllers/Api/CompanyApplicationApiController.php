@@ -14,7 +14,7 @@ class CompanyApplicationApiController extends Controller
         $jobs = Jobs::where('company_uuid', auth()->user()->uuid)
             ->where('status', 'active')
             ->withCount('applications')
-            ->get();
+            ->paginate(10);
 
         return response()->json([
             'status' => true,
@@ -41,7 +41,7 @@ class CompanyApplicationApiController extends Controller
         $applications = Applications::with('candidate')
             ->where('job_uuid', $job->uuid)
             ->latest()
-            ->get();
+            ->paginate(10);
 
         return response()->json([
             'status' => true,
